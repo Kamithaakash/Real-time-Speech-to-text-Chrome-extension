@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* --- THEME VARIABLES --- */
+    :root {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --scrollbar-track: #f1f5f9;
+      --scrollbar-thumb: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-app: #0f172a;
+        --bg-surface: #1e293b;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --border: #334155;
+        --scrollbar-track: #0f172a;
+        --scrollbar-thumb: #475569;
+        --success-bg: #064e3b;
+        --success-text: #a7f3d0;
+        --danger-bg: #7f1d1d;
+        --danger-text: #fecaca;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: var(--bg-surface);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 { font-size: 16px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px; color: var(--primary); }
+    .status-dot { height: 10px; width: 10px; background-color: var(--text-muted); border-radius: 50%; transition: all 0.3s; }
+    .status-dot.active { background-color: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25); animation: pulse 1.5s infinite; }
+
+    .controls { padding: 20px 20px 10px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+    .select-wrapper { position: relative; }
+    .select-wrapper::after { content: '▼'; font-size: 10px; color: var(--text-muted); position: absolute; right: 15px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    select { width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border); background-color: var(--bg-surface); color: var(--text-main); font-size: 14px; appearance: none; outline: none; cursor: pointer; }
+    
+    .btn-group { display: flex; gap: 10px; }
+    button { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }
+
+    #startBtn { background-color: var(--primary); color: #ffffff; }
+    #startBtn:hover { background-color: var(--primary-hover); }
+    #startBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    #stopBtn { background-color: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); }
+    #stopBtn:hover { background-color: var(--danger-bg); color: var(--danger-text); border-color: transparent; }
+    #stopBtn:disabled { opacity: 0.5; }
+
+    .output-container { flex-grow: 1; padding: 10px 20px; overflow: hidden; display: flex; }
+    #output { width: 100%; background: var(--bg-surface); border-radius: 12px; padding: 15px; overflow-y: auto; font-size: 16px; line-height: 1.6; border: 1px solid var(--border); outline: none; box-shadow: var(--shadow); }
+    #output:focus { border-color: var(--primary); }
+
+    /* Footer with Two Buttons */
+    .footer { padding: 0 20px 20px 20px; display: flex; gap: 10px; }
+    
+    .btn-secondary { background-color: var(--bg-surface); border: 1px solid var(--border); color: var(--text-muted); }
+    .btn-secondary:hover { background-color: var(--danger-bg); color: var(--danger-text); border-color: transparent; }
+
+    #copyBtn { background-color: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); flex: 2; /* Copy button is wider */ }
+    #copyBtn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Helper Classes */
+    .copied-success { background-color: var(--success-bg) !important; color: var(--success-text) !important; border-color: transparent !important; }
+    .interim { color: var(--text-muted); }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🎙️ Voice Scribe</h1>
+    <div id="statusDot" class="status-dot"></div>
+  </div>
+
+  <div class="controls">
+    <div class="select-wrapper">
+      <select id="languageSelect">
+        <option value="si-LK">🇱🇰 Sinhala (Sri Lanka)</option>
+        <option value="en-US">🇺🇸 English (US)</option>
+        <option value="en-GB">🇬🇧 English (UK)</option>
+      </select>
+    </div>
+
+    <div class="btn-group">
+      <button id="startBtn"><span>▶</span> Start</button>
+      <button id="stopBtn" disabled><span>⏹</span> Stop</button>
+    </div>
+  </div>
+
+  <div class="output-container">
+    <div id="output" contenteditable="true" placeholder="Speech will appear here..."></div>
+  </div>
+
+  <div class="footer">
+    <button id="clearBtn" class="btn-secondary">🗑️ Clear</button>
+    <button id="copyBtn">📋 Copy Text</button>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

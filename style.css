@@ -1,0 +1,63 @@
+body {
+    font-family: Arial, sans-serif;
+    width: 300px; /* Define the width of the popup */
+    padding: 15px;
+    background-color: #f7f7f7;
+    margin: 0;
+}
+
+#container {
+    text-align: center;
+}
+
+h2 {
+    color: #333;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+#record-button {
+    background-color: #4CAF50; /* Green */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+#record-button:hover {
+    background-color: #45a049;
+}
+
+#status-message {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+#transcription-output {
+    min-height: 100px;
+    text-align: left;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+/* Style for FINAL (confirmed) text */
+.final {
+    color: #000;
+    font-weight: bold;
+}
+
+/* Style for INTERIM (temporary/real-time) text */
+.interim {
+    color: #888; /* Lighter color */
+    font-weight: normal;
+    font-style: italic;
+}

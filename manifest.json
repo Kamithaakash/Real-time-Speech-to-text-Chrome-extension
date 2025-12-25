@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Real-Time Scribe",
+  "version": "1.0",
+  "description": "Instant speech-to-text transcription in the Side Panel.",
+  "permissions": ["sidePanel"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Recorder"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
